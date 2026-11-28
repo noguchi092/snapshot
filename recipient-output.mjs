@@ -39,5 +39,5 @@ export function setupRecipientOutput({container,getState,downloadAll}){
   all.onchange=()=>{boxes.forEach(b=>b.checked=all.checked);paint();};form.onsubmit=e=>{e.preventDefault();if(submit.disabled)return;selection=all.checked?null:new Set(boxes.filter(b=>b.checked).map(b=>b.value));update();dialog.close();};paint();dialog.showModal();
  };
  dialog.querySelector('[data-download-all]').onclick=()=>{dialog.close();downloadAll();};dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();update();
- return {update,suffix(){reconcile();return selection===null?'':'_'+outputRecipients(getState().photos).filter(c=>selection.has(c.key)).map(c=>c.label).join('・').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,80);},source(){reconcile();const source=recipientOutputSource(getState(),selection);if(selection!==null&&!source.photos.length)throw Error('出力対象の写真がありません。「出力先」から指示先を選び直してください。');return source;}};
+ return {update,reset(){selection=null;previousMembers=new Map();update();},suffix(){reconcile();return selection===null?'':'_'+outputRecipients(getState().photos).filter(c=>selection.has(c.key)).map(c=>c.label).join('・').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,80);},source(){reconcile();const source=recipientOutputSource(getState(),selection);if(selection!==null&&!source.photos.length)throw Error('出力対象の写真がありません。「出力先」から指示先を選び直してください。');return source;}};
 }

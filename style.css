@@ -144,3 +144,5 @@ body:not(.pro-dashboard-mode) .shell>aside .drawing-label{margin-top:22px}
 #comment-rows td:nth-child(2){white-space:pre-wrap}
 
 .trial-handoff{margin-top:24px;border-top:1px solid #345171;padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:13px}.trial-handoff button{white-space:normal;background:#254d77;color:white;border-color:#6586ae}.trial-handoff small{font-size:11px;color:#bad0e8;line-height:1.7}
+
+.work-drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;text-align:center;border:2px dashed #8cafd0;border-radius:8px;background:#1b3554;cursor:pointer;line-height:1.6}.work-drop>span{font-size:28px;color:#8bc3ff}.work-drop strong{font-size:12px}.work-drop:hover,.work-drop.dragover{background:#254d77;border-color:#c6e1ff}.work-drop:focus-visible{outline:3px solid #8bc3ff;outline-offset:3px}

@@ -10,7 +10,7 @@ export function recipientOutputSource(state,keys=null){
  for(const photo of state.photos){if(photo.blank)continue;const chosen=entries(photo).filter(r=>selected.has(keyOf(r.name)));if(chosen.length)photos.push({...photo,outputRecipientNames:(photo.recipientEntries?.length?photo.recipientEntries.map(r=>r.name).filter(Boolean).join('、'):photo.recipient||''),recipientEntries:photo.recipientEntries?.map(r=>({...r}))});}
  const ids=new Set(photos.map(p=>p.id)),numbers=new Map(photos.map(p=>[p.id,p.nativeNumber]));
  const drawings=state.drawings.filter(d=>d.annotations.some(a=>['number','photo-callout'].includes(a.type)&&ids.has(a.photoId))).map(d=>({...d,annotations:d.annotations.filter(a=>a.type==='number'?ids.has(a.photoId):!a.photoId||ids.has(a.photoId)).map(a=>a.type==='number'?{...a,number:numbers.get(a.photoId)||a.number}:{...a})}));
- return {...state,photos,drawings};
+ return {...state,photos,drawings,outputRecipientLabels:outputRecipients(state.photos).filter(c=>selected.has(c.key)).map(c=>c.label)};
 }
 export function setupRecipientOutput({container,getState,downloadAll}){
  let selection=null,previousMembers=new Map();

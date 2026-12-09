@@ -1,4 +1,4 @@
-const RELEASE='20261208-resume-html';
+const RELEASE='20261209-data-save';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 let pendingBundle;
 async function getBundle(){

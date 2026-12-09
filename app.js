@@ -1,4 +1,4 @@
-import {createResumeHtml,readWorkFile,offlinePdfOptions} from './resume-html.mjs?v=20261208-resume-html';
+import {createResumeHtml,readWorkFile,offlinePdfOptions} from './resume-html.mjs?v=20261209-data-save';
 import {packTrial,unpackTrial} from './trial-handoff.mjs?v=20261128-handoff';
 import {instructionText} from './instruction-text.mjs?v=20261123-recipient';
 import {setupRecipientOutput,outputRecipients,recipientOutputSource} from './recipient-output.mjs?v=20261128-handoff';

@@ -1,4 +1,4 @@
-const RELEASE='20261209-recipient-title';
+const RELEASE='20261215-line-snap';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 let pendingBundle;
 async function getBundle(){

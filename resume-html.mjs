@@ -1,4 +1,4 @@
-const RELEASE='20261215-line-snap';
+const RELEASE='20261216-drawing-filter';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 let pendingBundle;
 async function getBundle(){

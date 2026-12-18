@@ -6,13 +6,14 @@ const fail=()=>{throw Error('対応していない、または破損した作業
 const id=value=>typeof value==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(value)?value:fail();
 const text=(value,max=10000)=>typeof value==='string'&&value.length<=max?value:fail();
 const number=value=>Number.isFinite(value)&&Math.abs(value)<=1e7?value:fail();
-function annotations(value){
+function annotations(value,allowImages=false){
  if(!Array.isArray(value)||value.length>10000)fail();
  const seen=new Set();return value.map(a=>{
-  if(!a||!TYPES.has(a.type))fail();const item={id:id(a.id),type:a.type};if(seen.has(item.id))fail();seen.add(item.id);
+  if(!a||(!TYPES.has(a.type)&&!(allowImages&&a.type==='image')))fail();const item={id:id(a.id),type:a.type};if(seen.has(item.id))fail();seen.add(item.id);
   for(const key of NUMBERS)if(a[key]!==undefined)item[key]=number(a[key]);
   if(!Number.isFinite(item.x)||!Number.isFinite(item.y))fail();
   if(typeof a.color!=='string'||!/^#[0-9a-f]{6}$/i.test(a.color))fail();item.color=a.color;
+  if(a.type==='image'){if(!(item.width>0&&item.height>0))fail();item.src=raster(a.src);item.imageBorder=a.imageBorder===true;}
   if(a.text!==undefined)item.text=text(a.text);
   if(a.photoId!==undefined)item.photoId=id(a.photoId);
   for(const [key,allowed] of Object.entries(ENUMS))if(a[key]!==undefined){if(!allowed.includes(a[key]))fail();item[key]=a[key];}
@@ -44,7 +45,7 @@ export async function unpackTrial(data){
  const photos=[],drawings=[],seen=new Set();
  for(const p of data.photos){const key=id(p.id);if(seen.has(key))fail();seen.add(key);if(p.blank===true){photos.push({id:key,blank:true,comment:''});continue;}
   const im=await image(p.src),rotation=p.rotation??0;if(![0,1,2,3].includes(rotation))fail();
-  const item={id:key,name:text(p.name,1000),src:p.src,img:im,w:im.naturalWidth,h:im.naturalHeight,comment:text(p.comment),recipient:text(p.recipient,200),dueDate:text(p.dueDate,10),annotations:annotations(p.annotations),rotation};
+  const item={id:key,name:text(p.name,1000),src:p.src,img:im,w:im.naturalWidth,h:im.naturalHeight,comment:text(p.comment),recipient:text(p.recipient,200),dueDate:text(p.dueDate,10),annotations:annotations(p.annotations,true),rotation};
   if(item.dueDate&&!/^\d{4}-\d{2}-\d{2}$/.test(item.dueDate))fail();
   if(p.editedSrc){const edited=await image(p.editedSrc);item.originalImage=im;item.originalWidth=im.naturalWidth;item.originalHeight=im.naturalHeight;item.w=edited.naturalWidth;item.h=edited.naturalHeight;item.editedSrc=p.editedSrc;item.editedCanvas=canvas(edited);}
   else if(rotation||item.annotations.length)fail();photos.push(item);
